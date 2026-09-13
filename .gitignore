@@ -142,3 +142,7 @@ dmypy.json
 !workspace-template.code-workspace
 # To run Terraform parallel execution tool (tfpcli)
 tfp.yml
+# Holds no credential, but names this GCP project's number and a service account's email --
+# regenerate locally with `gcloud iam workload-identity-pools create-cred-config` if the WIF
+# fallback path is ever revived.
+/google-wif-cred-config.json
