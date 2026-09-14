@@ -146,3 +146,4 @@ tfp.yml
 # regenerate locally with `gcloud iam workload-identity-pools create-cred-config` if the WIF
 # fallback path is ever revived.
 /google-wif-cred-config.json
+.env.op
