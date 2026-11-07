@@ -5,7 +5,7 @@ services:
       args:
         # - futureys/claude-code-python-development - Docker Image
         #   https://hub.docker.com/r/futureys/claude-code-python-development/tags
-        DOCKER_BASE_IMAGE: futureys/claude-code-python-development:20260916202000
+        DOCKER_BASE_IMAGE: futureys/claude-code-python-development:20261102135000
         # - Releases · tofuutils/tenv
         #   https://github.com/tofuutils/tenv/releases
         TENV_VERSION: v4.15.1
@@ -47,6 +47,9 @@ services:
       - source: git_auth_secret
         target: /opt/claude-agent-secrets/git_auth_token
       - source: slack_webhook_url
+      - source: slack_bot_token
+      - source: hookbell_slack_channel_id
+      - source: hookbell_slack_allowed_user_id
       - source: aws_access_key_id
         target: /opt/claude-agent-secrets/aws_access_key_id
       - source: aws_secret_access_key
@@ -80,6 +83,12 @@ secrets:
     environment: GIT_AUTH_TOKEN
   slack_webhook_url:
     environment: SLACK_WEBHOOK_URL
+  slack_bot_token:
+    environment: SLACK_BOT_TOKEN
+  hookbell_slack_channel_id:
+    environment: HOOKBELL_SLACK_CHANNEL_ID
+  hookbell_slack_allowed_user_id:
+    environment: HOOKBELL_SLACK_ALLOWED_USER_ID
   aws_access_key_id:
     file: ${HOME}/.aws-agent-secrets/aws_access_key_id
   aws_secret_access_key:
