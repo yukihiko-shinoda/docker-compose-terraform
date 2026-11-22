@@ -44,8 +44,7 @@ services:
       # so git-agent-credential-helper.sh (see Dockerfile) can read it from
       # inside Claude Code's own Bash sandbox, which keeps /run/secrets
       # denied but allow-lists /opt/claude-agent-secrets/*.
-      - source: git_auth_secret
-        target: /opt/claude-agent-secrets/git_auth_token
+      - source: GIT_AUTH_TOKEN
       - source: slack_webhook_url
       - source: slack_bot_token
       - source: hookbell_slack_channel_id
@@ -79,7 +78,7 @@ services:
       - ~/.claude:/root/.claude
       - ~/.claude.json:/root/.claude.json
 secrets:
-  git_auth_secret:
+  GIT_AUTH_TOKEN:
     environment: GIT_AUTH_TOKEN
   slack_webhook_url:
     environment: SLACK_WEBHOOK_URL
