@@ -10,10 +10,13 @@ ARG TENV_VERSION \
 	GWS_VERSION \
     BUILDARCH
 # tenv
+# Reason: Debian stable (fixed by the base image) only receives security and critical fixes,
+#         and pinning a suite such as `/stable` would exclude the fixes from `trixie-security`.
+# hadolint ignore=DL3008
 RUN apt-get upgrade \
  && apt-get update \
  &&	apt-get install -y --no-install-recommends \
-		curl/stable \
+		curl \
 		# Git required when download some aws module:
 		#   Could not download module "s3_bucket"
 		#   (services/performance_reposync/cloudwatchlogs.tf:11) source code from
@@ -24,9 +27,9 @@ RUN apt-get upgrade \
 		# see:
 		#   - Module Sources - Terraform by HashiCorp
 		#     https://www.terraform.io/docs/language/modules/sources.html#generic-git-repository
-		git/stable \
-		libdigest-sha-perl/stable \
-		unzip/stable \
+		git \
+		libdigest-sha-perl \
+		unzip \
  && apt-get -y autoremove \
  && apt-get clean \
  && rm -rf /var/lib/apt/lists/*
