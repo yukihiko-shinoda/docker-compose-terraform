@@ -5,7 +5,7 @@ services:
       args:
         # - futureys/claude-code-python-development - Docker Image
         #   https://hub.docker.com/r/futureys/claude-code-python-development/tags
-        DOCKER_BASE_IMAGE: futureys/claude-code-python-development:20261122183500
+        DOCKER_BASE_IMAGE: futureys/claude-code-python-development:20261228120500
         # - Releases · tofuutils/tenv
         #   https://github.com/tofuutils/tenv/releases
         TENV_VERSION: v4.16.9
