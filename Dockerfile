@@ -87,10 +87,16 @@ RUN curl --fail "https://awscli.amazonaws.com/awscli-exe-linux-$(uname -m).zip" 
 # and write alike. This file holds no secret itself, only the credential_process
 # pointer, but ~/.aws is also where AWS CLI would otherwise write things like an
 # SSO/CLI credential cache.
+# The second profile, terraform_state, reads a write-capable
+# Terraform state session from the default /run/secrets/* instead (see
+# aws-terraform-session.sh, aws-terraform-credentials.sh), which Claude Code's
+# sandbox keeps denied -- so only the user's own terminal can use it, e.g. as
+# the `profile` of a Terraform project's S3 backend.
 COPY ./aws-agent-credentials.sh /usr/local/bin/aws-agent-credentials
-RUN chmod +x /usr/local/bin/aws-agent-credentials \
+COPY ./aws-terraform-credentials.sh /usr/local/bin/aws-terraform-credentials
+RUN chmod +x /usr/local/bin/aws-agent-credentials /usr/local/bin/aws-terraform-credentials \
  && mkdir -p /root/.aws-agent-config \
- && printf '[default]\ncredential_process = /usr/local/bin/aws-agent-credentials\n' > /root/.aws-agent-config/config
+ && printf '[default]\ncredential_process = /usr/local/bin/aws-agent-credentials\n\n[profile terraform_state]\ncredential_process = /usr/local/bin/aws-terraform-credentials\n' > /root/.aws-agent-config/config
 ENV AWS_CONFIG_FILE=/root/.aws-agent-config/config
 # Guard
 # RUN curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/aws-cloudformation/cloudformation-guard/main/install-guard.sh | sh

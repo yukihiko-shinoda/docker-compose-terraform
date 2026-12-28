@@ -20,14 +20,21 @@
 	"workspaceFolder": "/workspace",
 	
 	"initializeCommand": {
-		// Runs on the host, before the container is created/rebuilt. Both entries run
-		// in parallel (object form), which is fine since they mint unrelated secrets
-		// with no dependency on each other:
+		// Runs on the host, before the container is created/rebuilt. The entries below
+		// run in parallel (object form), which is fine since they mint unrelated
+		// secrets with no dependency on each other. Both AWS entries assume their
+		// roles from the host's `default` profile, so run `uvx aws-mfa` manually on
+		// the host beforehand to refresh its MFA-authenticated session.
 		// - aws-agent-session.sh: mints a fresh short-lived ReadOnlyAccess session
 		//   from the ai_agent IAM role (see iam-role.md) -- so the long-lived key
-		//   never enters the container, even via VS Code's own	compose invocation.
+		//   never enters the container, even via VS Code's own compose invocation.
 		//   Re-mints every run since the session expires.
 		"aws-agent-session": "${localWorkspaceFolder}/aws-agent-session.sh",
+		// - aws-terraform-session.sh: mints a fresh short-lived session from the
+		//   host's terraform_state AWS profile (Terraform state read/write).
+		//   Mounted at /run/secrets/ inside the container, so only the user's own terminal can use it, never
+		//   Claude Code. Re-mints every run since the session expires.
+		"aws-terraform-session": "${localWorkspaceFolder}/aws-terraform-session.sh",
 		// - gcp-agent-key.sh: ensures a static claude-code service account JSON key
 		//   exists on the host. Unlike the AWS session, this key never expires, so
 		//   the script only creates it once and no-ops on every later run.
